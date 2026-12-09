@@ -105,11 +105,9 @@ function twoSum2(nums: number[], target: number): number[] {
   Problem 3: Incorrect condition
 
   if ((x && y) > -1)
-
   This doesn't check whether both variables are greater than -1.
 
   if (x > -1 && y > -1)
-
   However, you don't actually need this condition if you return as soon as you find the answer.
    */
   if ((x && y) > -1) {
@@ -126,7 +124,6 @@ function twoSum3(nums: number[], target: number): number[] {
   // First loop: Store numbers and their frequencies
   for (let i = 0; i < nums.length; i++) {
     const num = nums[i]!;
-
     hashMap.set(num, (hashMap.get(num) ?? 0) + 1);
   }
 
@@ -169,10 +166,41 @@ function twoSum4(nums: number[], target: number): number[] {
 Iteration walkthrough
   i	  Current number	  Complement	  Hash Map
   0	       2	              7	         {2: 0}
-  1	       7	              2	         Found 2
+  1	       7	              2	        Found 2
 */
 
 // Code Run
 console.log(twoSum4([2, 7, 11, 15], 9));
 console.log(twoSum4([3, 2, 4], 6));
 console.log(twoSum4([3, 3], 6));
+
+/*
+Complexity comparison
+
+Function	      Approach	       Time Complexity (Worst Case)*	     Space Complexity
+twoSum1	       Brute Force                  O(n²)                          O(1)
+twoSum2	    Array as Hash Map	              O(n²)	                         O(n + R)
+twoSum3	    Two-pass Hash Map	              O(n²)	                         O(n)
+twoSum4	    One-pass Hash Map	              O(n) average	                 O(n)
+
+Space: O(n + R), where R is the largest non-negative array index used.
+
+Important: Since JavaScript arrays use non-negative integer indices, negative numbers become properties rather than normal array indices. Large positive values can also create sparse arrays.
+
+Why do we use average case?
+
+Consider these two operations:
+  1. Array traversal: O(n) worst case.
+  2. Hash Map lookup: O(1) average case.
+
+JavaScript Maps use hashing internally. In normal circumstances, lookups and insertions are constant time. However, hash collisions can theoretically make individual operations slower.
+
+Therefore:
+Operation	    Average 	    Worst case
+Map has()	      O(1)	        O(n)*
+Map get()	      O(1)	        O(n)*
+Map set()	      O(1)	        O(n)*
+Your Two Sum	  O(n)	        O(n²)*
+
+These are theoretical bounds under a conventional hash-table collision model, not a guaranteed specification of JavaScript's internal implementation.
+*/

@@ -14,8 +14,7 @@ Constraints:
     s and t consist of lowercase English letters.
  */
 
-// Brute Force Method
-
+// Hash Map Method
 function isAnagram1(s: string, t: string): boolean {
   let isTrue = false;
 
